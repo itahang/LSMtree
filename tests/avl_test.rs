@@ -1,7 +1,4 @@
-use std::iter::Zip;
-
-use lsm_tree::avtrees::*;
-use lsm_tree::util::as_string;
+use lsm_tree::{avtrees::*,sstable::writer::*,util::as_string};
 
 #[test]
 fn avl_tst1() {
@@ -57,7 +54,9 @@ fn empty_tree() {
 #[test]
 fn sorted_regardless_of_insert_order() {
     let mut t = AVLTree::new();
-    let mut expected = vec!["a", "d", "s", "e", "k", "y", "z", "g", "p","1","2","3","4","5","100"];
+    let mut expected = vec![
+        "a", "d", "s", "e", "k", "y", "z", "g", "p", "1", "2", "3", "4", "5", "100",
+    ];
 
     for k in &expected {
         t.insert(k, "value");
@@ -66,4 +65,20 @@ fn sorted_regardless_of_insert_order() {
 
     let keys: Vec<String> = as_string(&t).into_iter().map(|(k, _, _)| k).collect();
     assert_eq!(keys, expected);
+}
+
+#[test]
+fn MemoryToDisk() {
+    let mut t = AVLTree::new();
+
+    t.insert("key", "value");
+    t.insert("key1", "value");
+    t.insert("key2", "value");
+    t.insert("key3", "value");
+    t.insert("key4", "value");
+    t.insert("key5", "value");
+    t.delete("key");
+
+    let sw = SSTableWriter::new("sst1");
+    sw.save(&t).unwrap();
 }
