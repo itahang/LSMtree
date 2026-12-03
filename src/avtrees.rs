@@ -1,4 +1,4 @@
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct AVLNode {
     pub key: String,
     pub value: String,
@@ -31,7 +31,7 @@ pub enum Returns<'a> {
     Deleted,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct AVLTree {
     pub root: Option<Box<AVLNode>>,
     size: usize,
@@ -75,7 +75,7 @@ impl AVLTree {
                 }
             }
         }
-        return true;
+        true
     }
 
     /// Search for the `k:v` pair in the Tree and returns `Value` if found
@@ -138,9 +138,7 @@ impl AVLTree {
         res: &mut Vec<(&'a [u8], &'a [u8], bool)>,
     ) {
         match root {
-            None => {
-                return;
-            }
+            None => {}
             Some(node) => {
                 AVLTree::inorder_inner(&node.left, res);
                 res.push((node.key.as_bytes(), node.value.as_bytes(), node.deleted));
@@ -152,6 +150,6 @@ impl AVLTree {
     pub fn inorder_travelsal(&self) -> Vec<(&[u8], &[u8], bool)> {
         let mut res = Vec::<(&[u8], &[u8], bool)>::new();
         AVLTree::inorder_inner(&self.root, &mut res);
-        return res;
+        res
     }
 }

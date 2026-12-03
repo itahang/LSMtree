@@ -50,7 +50,7 @@ impl SSTableReader {
 
         let mut num_rows = [0u8; 8];
         file.read_exact_at(&mut num_rows, row_end as u64).unwrap();
-        let num_rows = u64::from_le_bytes(num_rows.try_into().unwrap());
+        let num_rows = u64::from_le_bytes(num_rows);
         Ok(SSTableReader {
             num_rows,
             

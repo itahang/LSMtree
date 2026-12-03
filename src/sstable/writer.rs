@@ -35,8 +35,8 @@ impl SSTableWriter {
             w.write_all(&key_size.to_le_bytes())?;
             w.write_all(&value_size.to_le_bytes())?;
             w.write_all(&[kind])?;
-            w.write_all(&k)?;
-            w.write_all(&value)?;
+            w.write_all(k)?;
+            w.write_all(value)?;
         }
 
         let num_rows = sorted.len() as u64;
